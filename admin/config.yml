@@ -326,6 +326,7 @@ collections:
           - { name: title, label: Başlık, widget: string }
           - { name: cover, label: Fotoğraf, widget: image, required: false, hint: "Başlığın sağında, yuvarlak köşeli bir çerçevede görünür." }
           - { name: cover_alt, label: Fotoğrafın açıklaması, widget: string, required: false }
+          - { name: cover_cutout, label: Arka planı silinmiş fotoğraf, widget: boolean, required: false, default: false, hint: "Fotoğrafın arka planı silinmişse (şeffafsa) açık bırakın: kişi yumuşak bir kartın dışına taşar. Sıradan bir fotoğraf yüklediyseniz kapatın." }
           - name: body
             label: İçerik
             widget: richtext
