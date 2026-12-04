@@ -117,7 +117,7 @@
   function live() {
     return fetch('/surum.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) { return j.sha || ''; }).catch(function () { return ''; });
   }
-  // Texts that also exist in English or Arabic: those versions are written by hand and do not follow
+  // Texts that also exist in English, Arabic or French: those versions are written by hand and do not follow
   // a change in the Turkish text. Said once per text and session, not on every save.
   var translated = null, told = {};
   function translations(d) {
@@ -127,7 +127,8 @@
       var langs = list[id];
       if (!langs || !langs.length || told[id]) return;
       told[id] = true;
-      var names = langs.map(function (l) { return { en: 'İngilizce', ar: 'Arapça' }[l] || l; }).join(' ve ');
+      var names = langs.map(function (l) { return { en: 'İngilizce', ar: 'Arapça', fr: 'Fransızca' }[l] || l; });
+      names = names.length > 1 ? names.slice(0, -1).join(', ') + ' ve ' + names[names.length - 1] : names[0];
       bildir('uyari', '🌍', 'Bu yazının ' + names + ' çevirisi var', 'Çeviriler kendiliğinden değişmez. Metinde anlamı değiştiren bir düzeltme yaptıysanız Agah’a haber verin, çeviri de güncellensin. Küçük yazım düzeltmeleri için gerek yok.', 25000);
     });
   }
