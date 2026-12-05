@@ -16,13 +16,13 @@
       (function () { var m = document.getElementById('menu'); m.classList.add('js'); document.getElementById('menu-dugme').hidden = false; m.querySelectorAll('.alt-dugme').forEach(function (b) { b.hidden = false; }); })();
     </script><nav class="iz" aria-label="You are here"><div class="wrap"><ol><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1v-8Z"></path></svg><a href="/en/">Home</a></li><li><span aria-current="page" dir="auto">Privacy</span></li></ol></div><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mehmetcelen.com/en/"},{"@type":"ListItem","position":2,"name":"Privacy","item":"https://mehmetcelen.com/en/gizlilik/"}]}</script></nav><main id="icerik"><div class="wrap"><article class="makale"><header><h1>Privacy</h1></header><p class="ceviri-not"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h9M8.500 4v2M6 6c.5 3 2.500 5.500 6 7M11 6c-.5 3-2.500 5.500-6 7M12.500 20l4-9 4 9M14 17h5"></path></svg><span>Translated from the Turkish original.</span><a href="/gizlilik/" hreflang="tr">Read the original</a></p><div class="icerik"><p dir="auto">You do not need to register or give any information about yourself to read this site.</p>
 <section class="bolum"><h2 dir="auto" id="cookies">Cookies</h2>
-<p dir="auto">This site does not use cookies. For this reason it does not show a cookie consent window either.</p>
+<p dir="auto">This site uses Google Analytics cookies to count visitors. These cookies are not used for advertising. If you do not want cookies, you can switch them off in the settings of your browser; the site works in the same way.</p>
 </section><section class="bolum"><h2 dir="auto" id="visitor-counting-and-advertising">Visitor counting and advertising</h2>
-<p dir="auto">The site has no counting tool that follows visitors, no advertising and no social media tracking code.</p>
+<p dir="auto">The site has no advertising and no social media tracking code. Google Analytics is used to see how many people visit the site and which texts are read. When you open a page, your browser connects to Google's servers; information such as the pages you visit, your approximate location (country, city) and your type of device is passed on to Google. This information is not used for advertising; the advertising personalisation features are switched off.</p>
 </section><section class="bolum"><h2 dir="auto" id="information-kept-in-your-browser">Information kept in your browser</h2>
 <p dir="auto">If you choose the light or the dark theme, or change the text size with the "Aa" button on the articles, these choices are kept only in your own browser. They are not sent to us or to anyone else.</p>
 </section><section class="bolum"><h2 dir="auto" id="fonts-and-images">Fonts and images</h2>
-<p dir="auto">Fonts and images are loaded from this site itself. When you open a page, your browser does not connect to the server of another company.</p>
+<p dir="auto">Fonts and images are loaded from this site itself. For these your browser does not connect to the server of another company.</p>
 </section><section class="bolum"><h2 dir="auto" id="videos">Videos</h2>
 <p dir="auto">The videos are on YouTube. This site shows only the cover image of the video, which is kept here. When you click the image, the video opens on YouTube in a new tab. From that moment on, YouTube's own privacy rules apply.</p>
 </section><section class="bolum"><h2 dir="auto" id="listening-to-a-text">Listening to a text</h2>
@@ -222,4 +222,38 @@
         document.addEventListener('click', function (e) { if (dil.open && !dil.contains(e.target)) dil.open = false; });
         document.addEventListener('keydown', function (e) { if (e.key === 'Escape') dil.open = false; });
       })();
-    </script></body></html>
+    </script><script>(function(){const gaId = "G-7KD0T33LQZ";
+const ask = false;
+
+        (function () {
+          var KEY = 'analitik', bar = document.getElementById('cerez'), open = document.querySelector('.cerez-ac');
+          function start() {
+            if (window.gtag) return;
+            window.dataLayer = window.dataLayer || [];
+            window.gtag = function () { dataLayer.push(arguments); };
+            gtag('js', new Date());
+            gtag('config', gaId, { allow_google_signals: false, allow_ad_personalization_signals: false });
+            var s = document.createElement('script'); s.async = true;
+            s.src = 'https://www.googletagmanager.com/gtag/js?id=' + gaId;
+            document.head.appendChild(s);
+          }
+          function later() { if (document.readyState === 'complete') setTimeout(start, 0); else addEventListener('load', function () { setTimeout(start, 0); }); }
+          if (!ask) { later(); return; }
+          var c = null; try { c = localStorage.getItem(KEY); } catch (e) {}
+          if (c === '1') later(); else if (c !== '0') bar.hidden = false;
+          open.hidden = false;
+          open.addEventListener('click', function () { bar.hidden = false; bar.querySelector('button').focus(); });
+          bar.addEventListener('click', function (e) {
+            var b = e.target.closest('[data-cerez]'); if (!b) return;
+            var v = b.getAttribute('data-cerez'); try { localStorage.setItem(KEY, v); } catch (err) {}
+            bar.hidden = true;
+            if (v === '1') { window['ga-disable-' + gaId] = false; start(); return; }
+            // Declined after an earlier yes: stop counting and remove the cookies of Analytics.
+            window['ga-disable-' + gaId] = true;
+            document.cookie.split(';').forEach(function (k) {
+              var n = k.split('=')[0].trim();
+              if (n.indexOf('_ga') === 0) ['', '; domain=' + location.hostname, '; domain=.' + location.hostname.replace(/^www\./, '')].forEach(function (d) { document.cookie = n + '=; Max-Age=0; path=/' + d; });
+            });
+          });
+        })();
+      })();</script></body></html>

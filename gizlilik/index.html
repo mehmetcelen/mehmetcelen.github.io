@@ -16,13 +16,13 @@
       (function () { var m = document.getElementById('menu'); m.classList.add('js'); document.getElementById('menu-dugme').hidden = false; m.querySelectorAll('.alt-dugme').forEach(function (b) { b.hidden = false; }); })();
     </script><nav class="iz" aria-label="Bulunduğunuz yer"><div class="wrap"><ol><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1v-8Z"></path></svg><a href="/">Ana Sayfa</a></li><li><span aria-current="page" dir="auto">Gizlilik</span></li></ol></div><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana Sayfa","item":"https://mehmetcelen.com/"},{"@type":"ListItem","position":2,"name":"Gizlilik","item":"https://mehmetcelen.com/gizlilik/"}]}</script></nav><main id="icerik"><div class="wrap"><article class="makale"><header><h1>Gizlilik</h1></header><div class="icerik"><p dir="auto">Bu siteyi okumak için üye olmanız ya da kendinizle ilgili bir bilgi vermeniz gerekmez.</p>
 <section class="bolum"><h2 dir="auto" id="çerezler">Çerezler</h2>
-<p dir="auto">Bu site çerez kullanmaz. Bu yüzden bir çerez onayı penceresi de göstermez.</p>
+<p dir="auto">Bu site, ziyaretçi sayımı için Google Analytics çerezleri kullanır. Bu çerezler reklam için kullanılmaz. Çerez istemiyorsanız tarayıcınızın ayarlarından çerezleri kapatabilirsiniz; site aynı şekilde çalışır.</p>
 </section><section class="bolum"><h2 dir="auto" id="ziyaretçi-sayımı-ve-reklam">Ziyaretçi sayımı ve reklam</h2>
-<p dir="auto">Sitede ziyaretçi takip eden bir sayım aracı, reklam ya da sosyal medya izleme kodu yoktur.</p>
+<p dir="auto">Sitede reklam ve sosyal medya izleme kodu yoktur. Siteyi kaç kişinin ziyaret ettiğini ve hangi yazıların okunduğunu görmek için Google Analytics kullanılır. Sayfayı açtığınızda tarayıcınız Google'ın sunucularına bağlanır; ziyaret ettiğiniz sayfalar, yaklaşık konumunuz (ülke, şehir) ve cihaz türünüz gibi bilgiler Google'a iletilir. Bu bilgiler reklam için kullanılmaz; reklam kişiselleştirme özellikleri kapalıdır.</p>
 </section><section class="bolum"><h2 dir="auto" id="tarayıcınızda-saklanan-bilgiler">Tarayıcınızda saklanan bilgiler</h2>
 <p dir="auto">Açık ya da koyu temayı seçerseniz ya da yazılardaki "Aa" düğmesiyle yazı boyutunu değiştirirseniz bu tercihler yalnızca kendi tarayıcınızda saklanır. Bu bilgiler bize ya da başka birine gönderilmez.</p>
 </section><section class="bolum"><h2 dir="auto" id="yazı-tipleri-ve-görseller">Yazı tipleri ve görseller</h2>
-<p dir="auto">Yazı tipleri ve görseller bu sitenin kendisinden yüklenir. Sayfayı açtığınızda tarayıcınız başka bir şirketin sunucusuna bağlanmaz.</p>
+<p dir="auto">Yazı tipleri ve görseller bu sitenin kendisinden yüklenir. Bunlar için tarayıcınız başka bir şirketin sunucusuna bağlanmaz.</p>
 </section><section class="bolum"><h2 dir="auto" id="videolar">Videolar</h2>
 <p dir="auto">Videolar YouTube'da durur. Bu sitede yalnızca videonun burada saklanan kapak görseli görünür. Görsele tıkladığınızda video YouTube'da, yeni bir sekmede açılır. O andan sonra YouTube'un kendi gizlilik kuralları geçerlidir.</p>
 </section><section class="bolum"><h2 dir="auto" id="yazıyı-dinleme">Yazıyı dinleme</h2>
@@ -222,4 +222,38 @@
         document.addEventListener('click', function (e) { if (dil.open && !dil.contains(e.target)) dil.open = false; });
         document.addEventListener('keydown', function (e) { if (e.key === 'Escape') dil.open = false; });
       })();
-    </script></body></html>
+    </script><script>(function(){const gaId = "G-7KD0T33LQZ";
+const ask = false;
+
+        (function () {
+          var KEY = 'analitik', bar = document.getElementById('cerez'), open = document.querySelector('.cerez-ac');
+          function start() {
+            if (window.gtag) return;
+            window.dataLayer = window.dataLayer || [];
+            window.gtag = function () { dataLayer.push(arguments); };
+            gtag('js', new Date());
+            gtag('config', gaId, { allow_google_signals: false, allow_ad_personalization_signals: false });
+            var s = document.createElement('script'); s.async = true;
+            s.src = 'https://www.googletagmanager.com/gtag/js?id=' + gaId;
+            document.head.appendChild(s);
+          }
+          function later() { if (document.readyState === 'complete') setTimeout(start, 0); else addEventListener('load', function () { setTimeout(start, 0); }); }
+          if (!ask) { later(); return; }
+          var c = null; try { c = localStorage.getItem(KEY); } catch (e) {}
+          if (c === '1') later(); else if (c !== '0') bar.hidden = false;
+          open.hidden = false;
+          open.addEventListener('click', function () { bar.hidden = false; bar.querySelector('button').focus(); });
+          bar.addEventListener('click', function (e) {
+            var b = e.target.closest('[data-cerez]'); if (!b) return;
+            var v = b.getAttribute('data-cerez'); try { localStorage.setItem(KEY, v); } catch (err) {}
+            bar.hidden = true;
+            if (v === '1') { window['ga-disable-' + gaId] = false; start(); return; }
+            // Declined after an earlier yes: stop counting and remove the cookies of Analytics.
+            window['ga-disable-' + gaId] = true;
+            document.cookie.split(';').forEach(function (k) {
+              var n = k.split('=')[0].trim();
+              if (n.indexOf('_ga') === 0) ['', '; domain=' + location.hostname, '; domain=.' + location.hostname.replace(/^www\./, '')].forEach(function (d) { document.cookie = n + '=; Max-Age=0; path=/' + d; });
+            });
+          });
+        })();
+      })();</script></body></html>

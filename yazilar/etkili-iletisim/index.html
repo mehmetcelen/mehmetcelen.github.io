@@ -465,4 +465,38 @@
         document.addEventListener('click', function (e) { if (dil.open && !dil.contains(e.target)) dil.open = false; });
         document.addEventListener('keydown', function (e) { if (e.key === 'Escape') dil.open = false; });
       })();
-    </script></body></html>
+    </script><script>(function(){const gaId = "G-7KD0T33LQZ";
+const ask = false;
+
+        (function () {
+          var KEY = 'analitik', bar = document.getElementById('cerez'), open = document.querySelector('.cerez-ac');
+          function start() {
+            if (window.gtag) return;
+            window.dataLayer = window.dataLayer || [];
+            window.gtag = function () { dataLayer.push(arguments); };
+            gtag('js', new Date());
+            gtag('config', gaId, { allow_google_signals: false, allow_ad_personalization_signals: false });
+            var s = document.createElement('script'); s.async = true;
+            s.src = 'https://www.googletagmanager.com/gtag/js?id=' + gaId;
+            document.head.appendChild(s);
+          }
+          function later() { if (document.readyState === 'complete') setTimeout(start, 0); else addEventListener('load', function () { setTimeout(start, 0); }); }
+          if (!ask) { later(); return; }
+          var c = null; try { c = localStorage.getItem(KEY); } catch (e) {}
+          if (c === '1') later(); else if (c !== '0') bar.hidden = false;
+          open.hidden = false;
+          open.addEventListener('click', function () { bar.hidden = false; bar.querySelector('button').focus(); });
+          bar.addEventListener('click', function (e) {
+            var b = e.target.closest('[data-cerez]'); if (!b) return;
+            var v = b.getAttribute('data-cerez'); try { localStorage.setItem(KEY, v); } catch (err) {}
+            bar.hidden = true;
+            if (v === '1') { window['ga-disable-' + gaId] = false; start(); return; }
+            // Declined after an earlier yes: stop counting and remove the cookies of Analytics.
+            window['ga-disable-' + gaId] = true;
+            document.cookie.split(';').forEach(function (k) {
+              var n = k.split('=')[0].trim();
+              if (n.indexOf('_ga') === 0) ['', '; domain=' + location.hostname, '; domain=.' + location.hostname.replace(/^www\./, '')].forEach(function (d) { document.cookie = n + '=; Max-Age=0; path=/' + d; });
+            });
+          });
+        })();
+      })();</script></body></html>

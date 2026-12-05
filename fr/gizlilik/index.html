@@ -16,13 +16,13 @@
       (function () { var m = document.getElementById('menu'); m.classList.add('js'); document.getElementById('menu-dugme').hidden = false; m.querySelectorAll('.alt-dugme').forEach(function (b) { b.hidden = false; }); })();
     </script><nav class="iz" aria-label="Vous êtes ici"><div class="wrap"><ol><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1v-8Z"></path></svg><a href="/fr/">Accueil</a></li><li><span aria-current="page" dir="auto">Confidentialité</span></li></ol></div><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://mehmetcelen.com/fr/"},{"@type":"ListItem","position":2,"name":"Confidentialité","item":"https://mehmetcelen.com/fr/gizlilik/"}]}</script></nav><main id="icerik"><div class="wrap"><article class="makale"><header><h1>Confidentialité</h1></header><p class="ceviri-not"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h9M8.500 4v2M6 6c.5 3 2.500 5.500 6 7M11 6c-.5 3-2.500 5.500-6 7M12.500 20l4-9 4 9M14 17h5"></path></svg><span>Traduit de l’original turc.</span><a href="/gizlilik/" hreflang="tr">Lire l’original</a></p><div class="icerik"><p dir="auto">Pour lire ce site, vous n'avez pas besoin de vous inscrire ni de donner une information sur vous-même.</p>
 <section class="bolum"><h2 dir="auto" id="cookies">Cookies</h2>
-<p dir="auto">Ce site n'utilise pas de cookies. C'est pourquoi il n'affiche pas non plus de fenêtre de consentement aux cookies.</p>
+<p dir="auto">Ce site utilise des cookies Google Analytics pour compter les visiteurs. Ces cookies ne sont pas utilisés pour la publicité. Si vous ne voulez pas de cookies, vous pouvez les désactiver dans les réglages de votre navigateur ; le site fonctionne de la même manière.</p>
 </section><section class="bolum"><h2 dir="auto" id="comptage-des-visiteurs-et-publicité">Comptage des visiteurs et publicité</h2>
-<p dir="auto">Le site ne contient ni outil de comptage qui suit les visiteurs, ni publicité, ni code de suivi des réseaux sociaux.</p>
+<p dir="auto">Le site ne contient ni publicité ni code de suivi des réseaux sociaux. Google Analytics est utilisé pour voir combien de personnes visitent le site et quels textes sont lus. Quand vous ouvrez une page, votre navigateur se connecte aux serveurs de Google ; des informations telles que les pages que vous visitez, votre position approximative (pays, ville) et votre type d'appareil sont transmises à Google. Ces informations ne sont pas utilisées pour la publicité ; les fonctions de personnalisation publicitaire sont désactivées.</p>
 </section><section class="bolum"><h2 dir="auto" id="informations-conservées-dans-votre-navigateur">Informations conservées dans votre navigateur</h2>
 <p dir="auto">Si vous choisissez le thème clair ou le thème sombre, ou si vous changez la taille du texte avec le bouton "Aa" des articles, ces préférences sont conservées uniquement dans votre propre navigateur. Ces informations ne sont envoyées ni à nous ni à personne d'autre.</p>
 </section><section class="bolum"><h2 dir="auto" id="polices-et-images">Polices et images</h2>
-<p dir="auto">Les polices et les images sont chargées depuis ce site lui-même. Quand vous ouvrez la page, votre navigateur ne se connecte pas au serveur d'une autre société.</p>
+<p dir="auto">Les polices et les images sont chargées depuis ce site lui-même. Pour cela, votre navigateur ne se connecte pas au serveur d'une autre société.</p>
 </section><section class="bolum"><h2 dir="auto" id="vidéos">Vidéos</h2>
 <p dir="auto">Les vidéos se trouvent sur YouTube. Sur ce site, seule l'image de couverture de la vidéo, conservée ici, est visible. Quand vous cliquez sur l'image, la vidéo s'ouvre sur YouTube, dans un nouvel onglet. À partir de ce moment, ce sont les règles de confidentialité de YouTube qui s'appliquent.</p>
 </section><section class="bolum"><h2 dir="auto" id="écoute-des-articles">Écoute des articles</h2>
@@ -222,4 +222,38 @@
         document.addEventListener('click', function (e) { if (dil.open && !dil.contains(e.target)) dil.open = false; });
         document.addEventListener('keydown', function (e) { if (e.key === 'Escape') dil.open = false; });
       })();
-    </script></body></html>
+    </script><script>(function(){const gaId = "G-7KD0T33LQZ";
+const ask = false;
+
+        (function () {
+          var KEY = 'analitik', bar = document.getElementById('cerez'), open = document.querySelector('.cerez-ac');
+          function start() {
+            if (window.gtag) return;
+            window.dataLayer = window.dataLayer || [];
+            window.gtag = function () { dataLayer.push(arguments); };
+            gtag('js', new Date());
+            gtag('config', gaId, { allow_google_signals: false, allow_ad_personalization_signals: false });
+            var s = document.createElement('script'); s.async = true;
+            s.src = 'https://www.googletagmanager.com/gtag/js?id=' + gaId;
+            document.head.appendChild(s);
+          }
+          function later() { if (document.readyState === 'complete') setTimeout(start, 0); else addEventListener('load', function () { setTimeout(start, 0); }); }
+          if (!ask) { later(); return; }
+          var c = null; try { c = localStorage.getItem(KEY); } catch (e) {}
+          if (c === '1') later(); else if (c !== '0') bar.hidden = false;
+          open.hidden = false;
+          open.addEventListener('click', function () { bar.hidden = false; bar.querySelector('button').focus(); });
+          bar.addEventListener('click', function (e) {
+            var b = e.target.closest('[data-cerez]'); if (!b) return;
+            var v = b.getAttribute('data-cerez'); try { localStorage.setItem(KEY, v); } catch (err) {}
+            bar.hidden = true;
+            if (v === '1') { window['ga-disable-' + gaId] = false; start(); return; }
+            // Declined after an earlier yes: stop counting and remove the cookies of Analytics.
+            window['ga-disable-' + gaId] = true;
+            document.cookie.split(';').forEach(function (k) {
+              var n = k.split('=')[0].trim();
+              if (n.indexOf('_ga') === 0) ['', '; domain=' + location.hostname, '; domain=.' + location.hostname.replace(/^www\./, '')].forEach(function (d) { document.cookie = n + '=; Max-Age=0; path=/' + d; });
+            });
+          });
+        })();
+      })();</script></body></html>
