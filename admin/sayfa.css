@@ -1,6 +1,6 @@
 /* Look of the extra pages shown inside the admin panel (Başlangıç, Son değişiklikler, Yardım, Şifrem). */
 :root { --bg: #f6f8f7; --kart: #fff; --ink: #1c2729; --muted: #5b6a6b; --rule: #dde5e3; --accent: #1d6b64; --accent-ink: #fff; --iyi: #1d6b3f; --uyari: #8a5514; --tuy: #e8893c; color-scheme: light; }
-@media (prefers-color-scheme: dark) { :root { --bg: #1f2629; --kart: #273034; --ink: #dde4e2; --muted: #9dabaa; --rule: #36424a; --accent: #86c9bd; --accent-ink: #12201f; --iyi: #7fd3a0; --uyari: #f0b56a; color-scheme: dark; } }
+@media (prefers-color-scheme: dark) { :root { --bg: #25272a; --kart: #303236; --ink: #e2e0db; --muted: #b1b1af; --rule: #45474d; --accent: #dcb98a; --accent-ink: #25272a; --iyi: #7fd3a0; --uyari: #f0b56a; color-scheme: dark; } }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 16px; line-height: 1.55; }
 main { max-width: 56rem; margin: 0 auto; padding: 1.5rem max(16px, env(safe-area-inset-right, 0px)) 4rem max(16px, env(safe-area-inset-left, 0px)); }
