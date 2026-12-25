@@ -448,7 +448,7 @@
           // first and the classes are set after: a class set between two readings would make the
           // browser work the page out again for the next one.
           function below(what, part) { return [].filter.call(document.querySelectorAll(what), function (el) { return el.getBoundingClientRect().top > innerHeight * part; }); }
-          var fade = below('.kart,.bolum-bas,.tanit,.video-kutu,.pdf-kutu,.sayilar a,.ozgecmis .bolum', 1), draw = below('.cizim', 0.8);
+          var fade = below('.kart,.bolum-bas,.tanit,.video-kutu,.pdf-kutu,.ozgecmis .bolum', 1), draw = below('.cizim', 0.8);
           fade.forEach(function (el) { el.classList.add('gizli'); io.observe(el); });
           draw.forEach(function (el) { el.classList.add('bekler'); ciz.observe(el); });
         }
